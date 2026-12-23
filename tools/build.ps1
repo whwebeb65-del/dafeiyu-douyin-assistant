@@ -60,7 +60,7 @@ if (-not (Test-Path -LiteralPath $package)) {
     }
 }
 Assert-DafeiyuDigest $package $packageDigest
-Assert-DafeiyuDigest (Join-Path $root 'comment-fix\build.mjs') '5ec604d053652e36278fe5ff7ab10a4ea476e18fc50d17a5aaa96750b14cf65b'
+Assert-DafeiyuDigest (Join-Path $root 'comment-fix\build.mjs') 'fc0b0caddc34db44eab81b4593aad71bfd5532e2dd2c70a88ef48113b8e4d612'
 Assert-DafeiyuDigest (Join-Path $root 'comment-fix\patch.mjs') '38481263aac36ea0d2ccce59851d7b379dd1f031a7272db7a571cf48f9c2671f'
 Write-Host '正在解包并应用补丁。不会启动抖音或操作账号。'
 $tar = Join-Path $env:SystemRoot 'System32\tar.exe'

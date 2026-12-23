@@ -112,6 +112,13 @@ async function receiptChanges() {
     return [location,transform(fs.readFileSync(location))];
   }));
 }
+async function sharedReadingChanges() {
+  const {sharedCommentPatch}=await import('./shared-comment-patch.mjs');
+  const {sharedReadingPatch}=await import('./shared-reading-patch.mjs');
+  const shared=sharedCommentPatch(seed);
+  const ready=sharedReadingPatch(seed,shared);
+  return ready;
+}
 function increaseVideoSharing() {
   // Run after the identity, receipt and owner-quiet patches in both build paths.
   const changes=new Map();
@@ -180,6 +187,7 @@ for(const [location,src] of campusPatch(seed,app))fs.writeFileSync(location,src)
 for(const [location,src] of increaseVideoSharing())fs.writeFileSync(location,src);
 const {allDaySharingPatch}=await import('./all-day-sharing-patch.mjs');
 for(const [location,src] of allDaySharingPatch(seed))fs.writeFileSync(location,src);
+for(const [location,src] of await sharedReadingChanges())fs.writeFileSync(location,src);
 // Set the reference budget only on a new local profile. Keep automatic
 // watching disabled until the operator enables it inside the app.
 const limitsFile=path.join(seed,'video-limits.mjs');
@@ -188,7 +196,7 @@ const limitAnchor='dailyMinutes: 10, dailyRequests:30';
 assert.equal(initial.split(limitAnchor).length,2);
 fs.writeFileSync(limitsFile,initial.replace(limitAnchor,'dailyMinutes: 120, dailyRequests:1000'));
 const updated = tree(seed);
-assert.equal(updated.files,manifest.files+3);
+assert.equal(updated.files,manifest.files+4);
 assert.notEqual(updated.runtimeId,manifest.runtimeId);
 fs.writeFileSync(path.join(app,'app/build-manifest.json'),JSON.stringify({...manifest,...updated},null,2)+'\n');
 console.log('Local runtime:',updated.runtimeId);

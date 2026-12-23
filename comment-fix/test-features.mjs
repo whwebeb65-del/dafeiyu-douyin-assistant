@@ -1,3 +1,4 @@
+import {patchReadingCore} from './shared-reading-patch.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -13,6 +14,7 @@ const code=(file,fn)=>{
   if(file==='core.mjs'){
     const loc=fileURLToPath(seed), target=path.join(loc,file);
     expected=dialoguePatch(loc,new Map([[target,expected]]),'core').get(target);
+    expected=patchReadingCore(expected);
   }else if(file==='public-comment-agent.mjs'){
     // Replay both transport changes on the original agent, independently of the installed file.
     for(const [before,after] of [

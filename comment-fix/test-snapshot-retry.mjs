@@ -12,7 +12,7 @@ const dir = fileURLToPath(api), file = join(dir,'chat-browser.mjs');
 const candidate = process.argv.includes('--candidate');
 const source = candidate ? snapshotRetryPatch(dir).get(file) : readFileSync(file,'utf8');
 assert.equal(createHash('sha256').update(source).digest('hex'),
-  '6daace89b521bd9825298ba08cbeefb1b3b68e49f707058d11e248cfb946c2f3');
+  '786811a10a2f59a4424d1002442f8b6aa89371d9c32626f9fedd8e9a7e0c689f');
 const load = async text => {
   const module = text.replace(/from '(\.\/[^']+)'/g, (_,name) => "from '"+new URL(name,api).href+"'");
   return (await import('data:text/javascript;base64,'+Buffer.from(module).toString('base64'))).ChatBrowser;

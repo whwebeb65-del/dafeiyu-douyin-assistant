@@ -10,3 +10,4 @@
 # Preserve the two digest-pinned upstream transforms verbatim, including their final blank lines.
 comment-fix/build.mjs whitespace=cr-at-eol,-blank-at-eof
 comment-fix/patch.mjs whitespace=cr-at-eol,-blank-at-eof
+*.webm binary

@@ -38,3 +38,4 @@
 *.pem
 *.exe
 *.zip
+!/comment-fix/sample-pattern.webm
