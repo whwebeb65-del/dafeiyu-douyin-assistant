@@ -1,0 +1,12 @@
+# Build pins script bytes. Several transforms depend on the original EOLs.
+*.mjs -text whitespace=cr-at-eol
+*.cmd -text whitespace=cr-at-eol
+*.ps1 -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+*.txt -text whitespace=cr-at-eol
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+# Preserve the two digest-pinned upstream transforms verbatim, including their final blank lines.
+comment-fix/build.mjs whitespace=cr-at-eol,-blank-at-eof
+comment-fix/patch.mjs whitespace=cr-at-eol,-blank-at-eof
