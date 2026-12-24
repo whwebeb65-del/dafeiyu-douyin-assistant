@@ -187,14 +187,17 @@ for(const [location,src] of campusPatch(seed,app))fs.writeFileSync(location,src)
 for(const [location,src] of increaseVideoSharing())fs.writeFileSync(location,src);
 const {allDaySharingPatch}=await import('./all-day-sharing-patch.mjs');
 for(const [location,src] of allDaySharingPatch(seed))fs.writeFileSync(location,src);
-for(const [location,src] of await sharedReadingChanges())fs.writeFileSync(location,src);
+const {quotedRepliesPatch}=await import('./quoted-replies-patch.mjs');
+const {interactionPatch}=await import('./interaction-patch.mjs');
+const finalChanges=interactionPatch(seed,quotedRepliesPatch(seed,await sharedReadingChanges()));
+for(const [location,src] of finalChanges)fs.writeFileSync(location,src);
 // Set the reference budget only on a new local profile. Keep automatic
 // watching disabled until the operator enables it inside the app.
 const limitsFile=path.join(seed,'video-limits.mjs');
 const initial=fs.readFileSync(limitsFile,'utf8');
 const limitAnchor='dailyMinutes: 10, dailyRequests:30';
 assert.equal(initial.split(limitAnchor).length,2);
-fs.writeFileSync(limitsFile,initial.replace(limitAnchor,'dailyMinutes: 120, dailyRequests:1000'));
+fs.writeFileSync(limitsFile,initial.replace(limitAnchor,'dailyMinutes: 30, dailyRequests:1000'));
 const updated = tree(seed);
 assert.equal(updated.files,manifest.files+4);
 assert.notEqual(updated.runtimeId,manifest.runtimeId);

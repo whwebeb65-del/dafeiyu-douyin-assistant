@@ -1,3 +1,4 @@
+import {patchPublicReplyService} from './public-reply-service-patch.mjs';
 import {patchReadingCore} from './shared-reading-patch.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,6 +27,7 @@ const code=(file,fn)=>{
       assert.equal(expected.split(before).length,2,'Expected one occurrence of '+before);
       expected=expected.replace(before,()=>after);
     }
+    expected=patchPublicReplyService(file,expected);
   }
   if(!process.argv.includes('--candidate'))assert(fs.readFileSync(new URL(file,seed)).equals(Buffer.from(expected)),file);
   return expected;

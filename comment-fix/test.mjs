@@ -9,7 +9,8 @@ import {join} from 'node:path';
 
 const local = new URL('../Dafeiyu-local/resources/api-runtime/comment-browser.mjs',import.meta.url);
 const original = new URL('../.build/upstream/resources/api-runtime/comment-browser.mjs',import.meta.url);
-const candidate = patchReceiptReader(patch(readFileSync(original)));
+import {patchPublicReplyBrowser} from './public-reply-browser-patch.mjs';
+const candidate = patchPublicReplyBrowser(patchReceiptReader(patch(readFileSync(original))));
 const preview = process.argv.includes('--candidate');
 if (!preview) assert(readFileSync(local).equals(Buffer.from(candidate)),'Installed reader must match patch');
 const source = candidate.replaceAll("from './",()=> "from '"+new URL('.',local).href);

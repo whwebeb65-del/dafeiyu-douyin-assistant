@@ -6,11 +6,12 @@ import {patchChatContacts,patchReplyFormatting} from './patch.mjs';
 import {patchChatViewport} from './chat-viewport-patch.mjs';
 import {patchSnapshotRetry} from './snapshot-retry-patch.mjs';
 import {patchCommentCardDom} from './shared-comment-patch.mjs';
+import {patchQuotedBrowser} from './quoted-browser-patch.mjs';
 
 const url=new URL('../Dafeiyu-local/resources/api-runtime/chat-browser.mjs',import.meta.url);
 const original=fs.readFileSync(new URL('../.build/upstream/resources/api-runtime/chat-browser.mjs',import.meta.url));
 const baseline=patchReplyFormatting('chat-browser',patchChatContacts(original));
-const updated=patchCommentCardDom(patchSnapshotRetry(patchChatViewport(baseline)));
+const updated=patchQuotedBrowser(patchCommentCardDom(patchSnapshotRetry(patchChatViewport(baseline))));
 if(!process.argv.includes('--candidate'))assert(fs.readFileSync(url).equals(Buffer.from(updated)),'Installed chat browser must match patch');
 const load=src=>import('data:text/javascript;base64,'+Buffer.from(src.toString('utf8').replace(/from '(\.\/[^']+)'/g,(_,p)=>"from '"+new URL(p,url).href+"'")).toString('base64'));
 const {ChatBrowser}=await load(updated);
